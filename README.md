@@ -205,12 +205,7 @@ MIT License
 - さとり構文の使用には十分注意し、適切なターゲットと内容で使用してください。
 - X（Twitter）の利用規約に従って使用してください。
 - 生成されたコンテンツの品質や適切性についてご自身で確認してください。
-
-## リンク
-
-- [npm package](https://www.npmjs.com/package/@shuhary/satorify-mcp)
-- [GitHub Repository](https://github.com/yutanoguchi/satorify-mcp)
-- [Issues](https://github.com/yutanoguchi/satorify-mcp/issues)
+`
 
 ## サポート
 
