@@ -3,7 +3,7 @@
 [![npm version](https://badge.fury.io/js/@shuhary%2Fsatorify-mcp.svg)](https://badge.fury.io/js/@shuhary%2Fsatorify-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[![さとり構文 MCP デモ動画](https://img.youtube.com/vi/gpzHQK1EW5w/0.jpg)](https://youtu.be/gpzHQK1EW5w)
+https://github.com/user-attachments/assets/64a88176-9852-4ffa-857e-8d9960f8c107
 
 X（旧Twitter）投稿用の効果的なさとり構文を生成するModel Context Protocol (MCP) サーバーです。140文字以内で読者の心を掴む構文を5つのパターンから選択して生成できます。
 
