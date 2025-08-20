@@ -1,15 +1,21 @@
-# Satori Syntax MCP Server
+## Satori Syntax MCP
 
-Claude Code用のさとり構文生成MCPサーバーです。140文字のX投稿用さとり構文を効率的に生成できます。
+[![npm version](https://badge.fury.io/js/@shuhary%2Fsatorify-mcp.svg)](https://badge.fury.io/js/@shuhary%2Fsatorify-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## 機能
+X（旧Twitter）投稿用の効果的なさとり構文を生成するModel Context Protocol (MCP) サーバーです。140文字以内で読者の心を掴む構文を5つのパターンから選択して生成できます。
 
-### 🔧 提供ツール
+### 主な機能
 
-1. **generate_satori_syntax** - さとり構文を生成（140文字のX投稿用）
-2. **get_satori_structure_types** - さとり構文の構文タイプ一覧を取得
+- **高速で軽量**。構造化されたテンプレートベースの生成で瞬時に構文を作成
+- **LLMフレンドリー**。MCPプロトコルによる構造化されたデータ操作
+- **決定論的な構文生成**。曖昧さを排除した明確なパターンベースのアプローチ
 
-### 📝 さとり構文タイプ
+### 動作要件
+- Node.js 18以降
+- VS Code、Cursor、Windsurf、Claude Desktop、Goose、またはその他のMCPクライアント
+
+### さとり構文タイプ
 
 - **A**: 基本形 - 万能でどんな状況にも適応可能な構文
 - **B**: 常識の否定 - 常識や既成概念を覆すことで読者の関心を引きつける
@@ -17,106 +23,148 @@ Claude Code用のさとり構文生成MCPサーバーです。140文字のX投�
 - **D**: 衝撃的なニュース - 驚きや感動を伴う内容で感情を動かす
 - **E**: ステップ紹介 - 具体的な手順を示して行動を促す構文
 
-## インストール・設定
+### はじめに
 
-### 1. プロジェクトのビルド
+まず、お使いのクライアントでSatori Syntax MCPサーバーをインストールしてください。
 
-```bash
-git clone <repository-url>
-cd satori-syntax-mcp
-npm install
-npm run build
-```
+**標準設定** ほとんどのツールで動作します：
 
-### 2. Claude Codeでの設定
-
-Claude Codeの設定ファイル（通常 `~/.config/claude-code/claude_desktop_config.json`）に以下を追加：
-
-```json
+```js
 {
   "mcpServers": {
-    "satori-syntax": {
-      "command": "node",
-      "args": ["/path/to/satori-syntax-mcp/dist/index.js"]
+    "generate-satorify": {
+      "command": "npx",
+      "args": [
+        "@shuhary/satorify-mcp@latest"
+      ]
     }
   }
 }
 ```
 
-### 3. Claude Codeの再起動
+<details>
+<summary>Claude Code</summary>
 
-設定ファイルを更新後、Claude Codeを再起動してください。
+Claude Code CLIを使用してSatori Syntax MCPサーバーを追加：
 
-## 使用方法
+```bash
+claude mcp add generate-satorify npx @shuhary/satorify-mcp@latest
+```
+</details>
 
-### さとり構文生成
+<details>
+<summary>Claude Desktop</summary>
 
-```typescript
-// 基本形（構文A）でさとり構文生成
-await generate_satori_syntax({
-  structure_type: "A",
-  target_audience: "ADHDタイプの人",
-  message_content: "Geminiを活用すると仕事が効率化する",
-  expected_action: "Geminiを試してみる"
-});
+MCPインストール[ガイド](https://modelcontextprotocol.io/quickstart/user)に従い、上記の標準設定を使用してください。
 
-// 常識の否定（構文B）でさとり構文生成
-await generate_satori_syntax({
-  structure_type: "B",
-  target_audience: "AIを使いこなしたい人",
-  message_content: "ChatGPTだけでなく、他のAIツールを活用すべき",
-  expected_action: "適材適所でAIを使い分ける"
-});
+</details>
 
-// ニュース系（構文C）でさとり構文生成
-await generate_satori_syntax({
-  structure_type: "C",
-  target_audience: "会社でAIを使いたいけど課金に悩んでいる人",
-  message_content: "AIツールを試す",
-  expected_action: "AIツールを試す",
-  news_content: "最新AIツールの無料公開"
-});
+<details>
+<summary>Cursor</summary>
 
-// 衝撃的なニュース（構文D）でさとり構文生成
-await generate_satori_syntax({
-  structure_type: "D",
-  target_audience: "最新技術に興味がある人",
-  message_content: "AIがリアルタイムアバターを実現",
-  expected_action: "動画を見て技術を体験する",
-  news_content: "AIがリアルタイムアバターを実現"
-});
+`Cursor Settings` → `MCP` → `Add new MCP Server`に移動。お好みの名前を付け、コマンド`npx @shuhary/satorify-mcp`で`command`タイプを使用してください。`Edit`をクリックして設定を確認したり、コマンドライン引数を追加することもできます。
 
-// ステップ紹介（構文E）でさとり構文生成
-await generate_satori_syntax({
-  structure_type: "E",
-  target_audience: "副業で安定収入を目指す人",
-  message_content: "AIを活用して副業収入を得る手順",
-  expected_action: "手順を実行し、副業収入を得る"
-});
+</details>
+
+<details>
+<summary>Goose</summary>
+
+`Advanced settings` → `Extensions` → `Add custom extension`に移動。お好みの名前を付け、タイプ`STDIO`を使用し、`command`を`npx @shuhary/satorify-mcp`に設定してください。"Add Extension"をクリックします。
+</details>
+
+<details>
+<summary>VS Code</summary>
+
+MCPインストール[ガイド](https://code.visualstudio.com/docs/copilot/chat/mcp-servers#_add-an-mcp-server)に従い、上記の標準設定を使用してください。VS Code CLIを使用してSatori Syntax MCPサーバーをインストールすることもできます：
+
+```bash
+# VS Code用
+code --add-mcp '{"name":"generate-satorify","command":"npx","args":["@shuhary/satorify-mcp@latest"]}'
 ```
 
-### さとり構文タイプ取得
+インストール後、VS CodeのGitHub Copilotエージェントでサーバーが利用可能になります。
+</details>
 
-```typescript
-await get_satori_structure_types();
+<details>
+<summary>Windsurf</summary>
+
+Windsurf MCP[ドキュメント](https://docs.windsurf.com/windsurf/cascade/mcp)に従い、上記の標準設定を使用してください。
+
+</details>
+
+### ツール
+
+<details>
+<summary><b>さとり構文生成</b></summary>
+
+- **generate_satori_syntax**
+  - タイトル: さとり構文生成
+  - 説明: 指定されたパラメータに基づいて140文字以内のさとり構文を生成
+  - パラメータ:
+    - `structure_type` (string, 必須): 構文タイプ（A/B/C/D/E）
+    - `target_audience` (string, 必須): ターゲット層
+    - `message_content` (string, 必須): 伝えたいメッセージの内容
+    - `expected_action` (string, 必須): 期待する行動
+    - `news_content` (string, オプション): ニュース内容（構文CとDで使用）
+  - 読み取り専用: **false**
+
+- **get_satori_structure_types**
+  - タイトル: 構文タイプ一覧取得
+  - 説明: 利用可能なさとり構文タイプの一覧を取得
+  - パラメータ: なし
+  - 読み取り専用: **true**
+
+</details>
+
+### 設定
+
+Satori Syntax MCPサーバーは以下の引数をサポートしています。これらは上記のJSON設定で`"args"`リストの一部として提供できます：
+
+```
+> npx @shuhary/satorify-mcp@latest --help
+  --output-dir <path>          出力ファイル用のディレクトリパス
+  --config <path>              設定ファイルのパス
+  --help                       ヘルプを表示
 ```
 
-## ツール詳細
+### 設定ファイル
 
-### generate_satori_syntax
+Satori Syntax MCPサーバーはJSON設定ファイルを使用して設定できます。`--config`コマンドラインオプションを使用して設定ファイルを指定できます：
 
-**パラメータ:**
-- `structure_type` (必須): 構文タイプ（A/B/C/D/E）
-- `target_audience` (必須): ターゲット層
-- `message_content` (必須): 伝えたいメッセージの内容
-- `expected_action` (必須): 期待する行動
-- `news_content` (オプション): ニュース内容（構文CとDで使用）
+```bash
+npx @shuhary/satorify-mcp@latest --config path/to/config.json
+```
 
-### get_satori_structure_types
+<details>
+<summary>設定ファイルスキーマ</summary>
 
-**パラメータ:** なし
+```typescript
+{
+  // 出力ファイル用のディレクトリ
+  outputDir?: string;
+
+  // さとり構文生成の設定
+  generation?: {
+    // デフォルトの文字数制限（デフォルト: 140）
+    maxLength?: number;
+    
+    // デフォルトの構文タイプ
+    defaultStructureType?: 'A' | 'B' | 'C' | 'D' | 'E';
+  };
+}
+```
+</details>
 
 ## 開発
+
+### ソースからビルド
+
+```bash
+git clone https://github.com/nogu66/satorify-mcp.git
+cd satorify-mcp
+npm install
+npm run build
+```
 
 ### 開発環境のセットアップ
 
@@ -156,6 +204,12 @@ MIT License
 - X（Twitter）の利用規約に従って使用してください。
 - 生成されたコンテンツの品質や適切性についてご自身で確認してください。
 
+## リンク
+
+- [npm package](https://www.npmjs.com/package/@shuhary/satorify-mcp)
+- [GitHub Repository](https://github.com/yutanoguchi/satorify-mcp)
+- [Issues](https://github.com/yutanoguchi/satorify-mcp/issues)
+
 ## サポート
 
-問題が発生した場合は、GitHubのイシューで報告してください。# satorify-mcp
+問題が発生した場合は、GitHubのイシューで報告してください。

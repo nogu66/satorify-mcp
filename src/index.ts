@@ -21,7 +21,7 @@ class SatoriSyntaxMcpServer {
   constructor() {
     this.server = new Server(
       {
-        name: 'satori-syntax-mcp',
+        name: 'satorify-mcp',
         version: '1.0.0',
       },
       {
