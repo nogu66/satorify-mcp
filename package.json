@@ -1,6 +1,6 @@
 {
   "name": "@shuhary/satorify-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "MCP Server for Satori Syntax Generation (140-character X posts)",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -20,13 +20,24 @@
   },
   "keywords": [
     "mcp",
-    "satori-syntax",
+    "satori-Syntax",
     "japanese",
     "x-posts",
     "claude-code",
-    "twitter"
+    "twitter",
+    "x",
+    "X",
+    "さとり構文",
+    "さとり構文生成",
+    "投稿生成",
+    "投稿生成MCP",
+    "投稿生成MCPサーバー",
+    "X投稿生成",
+    "Xの投稿生成",
+    "Xの投稿を成",
+    "Xの投稿"
   ],
-  "author": "yutanoguchi",
+  "author": "nogu",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/nogu66/satorify-mcp.git"
