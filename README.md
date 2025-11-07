@@ -1,11 +1,15 @@
-## さとり構文 MCP
+# さとり構文 MCP
 
 [![npm version](https://badge.fury.io/js/@shuhary%2Fsatorify-mcp.svg)](https://badge.fury.io/js/@shuhary%2Fsatorify-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 https://github.com/user-attachments/assets/64a88176-9852-4ffa-857e-8d9960f8c107
 
-X（旧Twitter）投稿用の効果的なさとり構文を生成するModel Context Protocol (MCP) サーバーです。140文字以内で読者の心を掴む構文を5つのパターンから選択して生成できます。
+<a href="https://glama.ai/mcp/servers/@nogu66/satorify-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@nogu66/satorify-mcp/badge" alt="Satori Syntax Server MCP server" />
+</a>
+
+X(旧Twitter)投稿用の効果的なさとり構文を生成するModel Context Protocol (MCP) サーバーです。140文字以内で読者の心を掴む構文を5つのパターンから選択して生成できます。
 
 ### 主な機能
 
